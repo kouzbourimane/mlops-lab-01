@@ -1,0 +1,96 @@
+[
+  {
+    "run_id": "013602eed5f948fa807abca1cfc07358",
+    "version": "v1",
+    "trained_at_utc": "2026-12-04T20:08:37.322853+00:00",
+    "seed": 42,
+    "sklearn_version": "1.9.1",
+    "model_file": "churn_model_013602eed5f948fa807abca1cfc07358.joblib",
+    "model_sha256": "ac8c5b9a24ed13333cc6e78267ec454c034e50109e1ea0365b0ba358cafed27b",
+    "data_sha256": "39643e353182e0002bdd72f17b1637badd58fbdead8062a766d1baada2cebe5d",
+    "test_sha256": "06e2707b56e11612d4131c81c96b34b5b63121e75b31bed6cc17a58753d7fc02",
+    "features": [
+      "tenure_months",
+      "num_complaints",
+      "avg_session_minutes",
+      "plan_type",
+      "region"
+    ],
+    "target": "churn",
+    "threshold": 0.31,
+    "threshold_selected_on": "validation",
+    "validation_f1": 0.7215686274509804,
+    "baseline_class": 1,
+    "split_rows": {
+      "train": 720,
+      "validation": 180,
+      "test": 300
+    },
+    "registered_at_utc": "2026-12-04T20:13:41.133214+00:00",
+    "metrics": {
+      "run_id": "013602eed5f948fa807abca1cfc07358",
+      "model_sha256": "ac8c5b9a24ed13333cc6e78267ec454c034e50109e1ea0365b0ba358cafed27b",
+      "test_sha256": "06e2707b56e11612d4131c81c96b34b5b63121e75b31bed6cc17a58753d7fc02",
+      "candidate_metadata_sha256": "92f5edc2c413d30dbd344dc2f4d26c4bedf7d5906863b475bff92edb859554d4",
+      "evaluated_at_utc": "2026-12-04T20:12:15.187496+00:00",
+      "test_rows": 300,
+      "threshold": 0.31,
+      "accuracy": 0.5933333333333334,
+      "precision": 0.5736434108527132,
+      "recall": 0.925,
+      "f1": 0.7081339712918661,
+      "f1_threshold_05": 0.6790123456790124,
+      "baseline_class": 1,
+      "baseline_f1": 0.6956521739130435
+    },
+    "gate_f1": 0.7,
+    "passed_gate": true
+  },
+  {
+    "run_id": "07d926bb7e654c13b141e9c85e1f69a0",
+    "version": "v2",
+    "trained_at_utc": "2026-12-04T21:54:46.344163+00:00",
+    "seed": 42,
+    "sklearn_version": "1.9.1",
+    "model_file": "churn_model_07d926bb7e654c13b141e9c85e1f69a0.joblib",
+    "model_sha256": "ac8c5b9a24ed13333cc6e78267ec454c034e50109e1ea0365b0ba358cafed27b",
+    "data_sha256": "39643e353182e0002bdd72f17b1637badd58fbdead8062a766d1baada2cebe5d",
+    "test_sha256": "06e2707b56e11612d4131c81c96b34b5b63121e75b31bed6cc17a58753d7fc02",
+    "features": [
+      "tenure_months",
+      "num_complaints",
+      "avg_session_minutes",
+      "plan_type",
+      "region"
+    ],
+    "target": "churn",
+    "threshold": 0.31,
+    "threshold_selected_on": "validation",
+    "validation_f1": 0.7215686274509804,
+    "baseline_class": 1,
+    "split_rows": {
+      "train": 720,
+      "validation": 180,
+      "test": 300
+    },
+    "registered_at_utc": "2026-12-04T21:55:40.145140+00:00",
+    "metrics": {
+      "run_id": "07d926bb7e654c13b141e9c85e1f69a0",
+      "model_sha256": "ac8c5b9a24ed13333cc6e78267ec454c034e50109e1ea0365b0ba358cafed27b",
+      "test_sha256": "06e2707b56e11612d4131c81c96b34b5b63121e75b31bed6cc17a58753d7fc02",
+      "candidate_metadata_sha256": "853d1c9fe557b60369f261f2aad28d9e109d0a74e9f2519169d54129a7575d27",
+      "evaluated_at_utc": "2026-12-04T21:55:33.128747+00:00",
+      "test_rows": 300,
+      "threshold": 0.31,
+      "accuracy": 0.5933333333333334,
+      "precision": 0.5736434108527132,
+      "recall": 0.925,
+      "f1": 0.7081339712918661,
+      "f1_threshold_05": 0.6790123456790124,
+      "baseline_class": 1,
+      "baseline_f1": 0.6956521739130435
+    },
+    "gate_f1": 0.7,
+    "passed_gate": true
+  }
+]
