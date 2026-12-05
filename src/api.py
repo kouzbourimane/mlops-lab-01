@@ -31,7 +31,7 @@ from typing import Any, Optional
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 # ---------------------------------------------------------------------------
@@ -85,7 +85,13 @@ class PredictRequest(BaseModel):
     plan_type: str
     region: str
     request_id: Optional[str] = None
-
+    @field_validator("plan_type", "region")
+    @classmethod
+    def validate_not_empty(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Ce champ ne doit pas être vide.")
+        return value
 
 
 # ---------------------------------------------------------------------------
@@ -307,3 +313,4 @@ def predict(req: PredictRequest) -> dict[str, Any]:
 
     log_prediction(out)
     return out
+# BAD CHANGE
