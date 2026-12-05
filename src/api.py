@@ -23,6 +23,7 @@ d’inférence léger.
 
 import json
 import time
+import uuid
 from pathlib import Path
 from typing import Any, Optional
 
@@ -231,6 +232,7 @@ def health() -> dict[str, Any]:
 
 @app.post("/predict")
 def predict(req: PredictRequest) -> dict[str, Any]:
+     request_id = req.request_id or str(uuid.uuid4())
     """
     Endpoint de prédiction de churn.
 
@@ -293,7 +295,7 @@ def predict(req: PredictRequest) -> dict[str, Any]:
 
 
     out: dict[str, Any] = {
-        "request_id": req.request_id,
+        "request_id": request_id,
         "model_version": model_name,
         "prediction": pred,
         "probability": round(proba, 6),
