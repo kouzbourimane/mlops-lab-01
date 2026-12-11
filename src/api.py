@@ -23,6 +23,7 @@ d’inférence léger.
 
 import json
 import time
+import uuid
 from pathlib import Path
 from typing import Any, Optional
 
@@ -30,7 +31,7 @@ from typing import Any, Optional
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 # ---------------------------------------------------------------------------
@@ -84,7 +85,13 @@ class PredictRequest(BaseModel):
     plan_type: str
     region: str
     request_id: Optional[str] = None
-
+    @field_validator("plan_type", "region")
+    @classmethod
+    def validate_not_empty(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Ce champ ne doit pas être vide.")
+        return value
 
 
 # ---------------------------------------------------------------------------
@@ -231,6 +238,7 @@ def health() -> dict[str, Any]:
 
 @app.post("/predict")
 def predict(req: PredictRequest) -> dict[str, Any]:
+    request_id = req.request_id or str(uuid.uuid4())
     """
     Endpoint de prédiction de churn.
 
@@ -293,7 +301,7 @@ def predict(req: PredictRequest) -> dict[str, Any]:
 
 
     out: dict[str, Any] = {
-        "request_id": req.request_id,
+        "request_id": request_id,
         "model_version": model_name,
         "prediction": pred,
         "probability": round(proba, 6),
@@ -305,3 +313,4 @@ def predict(req: PredictRequest) -> dict[str, Any]:
 
     log_prediction(out)
     return out
+# BAD CHANGE
