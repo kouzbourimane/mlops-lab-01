@@ -25,4 +25,4 @@ uvicorn src.api:app --reload
 
 ## Documentation API
 
-Ouvrir : http://127.0.0.1:8000/docs
+Ouvrir : http://127.0.0.1:8000/docsCI experiment 
