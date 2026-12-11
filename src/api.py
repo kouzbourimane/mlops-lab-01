@@ -238,7 +238,7 @@ def health() -> dict[str, Any]:
 
 @app.post("/predict")
 def predict(req: PredictRequest) -> dict[str, Any]:
-     request_id = req.request_id or str(uuid.uuid4())
+    request_id = req.request_id or str(uuid.uuid4())
     """
     Endpoint de prédiction de churn.
 
